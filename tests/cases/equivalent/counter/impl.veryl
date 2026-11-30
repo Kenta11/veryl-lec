@@ -1,0 +1,16 @@
+module counter (
+    clk: input  clock   ,
+    rst: input  reset   ,
+    en : input  logic   ,
+    q  : output logic<4>,
+) {
+    var cnt: logic<4>;
+    always_ff {
+        if_reset {
+            cnt = 0;
+        } else {
+            cnt = cnt + {3'b0, en};
+        }
+    }
+    assign q = cnt;
+}

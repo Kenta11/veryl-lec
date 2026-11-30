@@ -1,0 +1,7 @@
+module put (
+    j: input  logic<2> ,
+    d: input  logic    ,
+    o: output logic<12>,
+) {
+    assign o = if j == 3 ? 0 : {11'd0, d} << j;
+}

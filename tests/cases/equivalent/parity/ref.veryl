@@ -1,0 +1,6 @@
+module parity (
+    a: input  logic<8>,
+    p: output logic   ,
+) {
+    assign p = ^a;
+}

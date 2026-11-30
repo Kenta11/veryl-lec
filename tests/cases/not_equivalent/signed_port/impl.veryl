@@ -1,0 +1,6 @@
+module widen (
+    a: input  logic<4>,
+    o: output logic<8>,
+) {
+    assign o = {4'b0, a};
+}

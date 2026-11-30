@@ -1,0 +1,14 @@
+module mux (
+    sel: input  logic<2>,
+    d  : input  logic<4>,
+    y  : output logic   ,
+) {
+    always_comb {
+        case sel {
+            0      : y = d[0];
+            1      : y = d[1];
+            2      : y = d[1];
+            default: y = d[3];
+        }
+    }
+}

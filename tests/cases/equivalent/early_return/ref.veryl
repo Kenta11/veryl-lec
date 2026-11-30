@@ -1,0 +1,14 @@
+module nonzero (
+    a: input  logic<4>,
+    o: output logic<4>,
+) {
+    function f (
+        x: input logic<4>,
+    ) -> logic<4> {
+        if x == 0 {
+            return 4'd1;
+        }
+        return x;
+    }
+    assign o = f(a);
+}

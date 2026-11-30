@@ -1,0 +1,7 @@
+module tri_buf (
+    oe: input  logic   ,
+    d : input  logic<4>,
+    y : output logic<4>,
+) {
+    assign y = if oe ? d : 'z;
+}

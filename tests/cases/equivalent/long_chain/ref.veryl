@@ -1,0 +1,11 @@
+module popcount (
+    a: input  logic<10000>,
+    o: output logic<16>   ,
+) {
+    always_comb {
+        o = 0;
+        for k in 0..10000 {
+            o = o + a[k];
+        }
+    }
+}

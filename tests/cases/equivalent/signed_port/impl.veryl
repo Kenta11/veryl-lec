@@ -1,0 +1,6 @@
+module widen (
+    a: input  logic<4>,
+    o: output logic<8>,
+) {
+    assign o = {a[3] repeat 4, a};
+}

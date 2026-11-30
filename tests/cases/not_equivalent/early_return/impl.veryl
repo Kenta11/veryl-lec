@@ -1,0 +1,6 @@
+module nonzero (
+    a: input  logic<4>,
+    o: output logic<4>,
+) {
+    assign o = a;
+}

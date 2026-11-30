@@ -1,0 +1,8 @@
+module released (
+    s: input  logic,
+    y: output logic,
+) {
+    var c: logic;
+    assign c = if s ? 1'bx : 1'b0;
+    assign y = if c ? 1'bz : 1'bz;
+}

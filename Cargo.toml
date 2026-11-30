@@ -1,0 +1,20 @@
+[package]
+name        = "veryl-lec"
+version     = "0.1.0"
+edition     = "2024"
+license     = "MIT OR Apache-2.0"
+description = "Logic equivalence checker for Veryl modules"
+repository  = "https://github.com/Kenta11/veryl-lec"
+readme      = "README.md"
+keywords    = ["veryl", "hdl", "formal-verification", "equivalence-checking"]
+categories  = ["development-tools", "command-line-utilities"]
+include     = ["/src", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT"]
+
+[dependencies]
+veryl-analyzer = "0.22.1"
+veryl-metadata = "0.22.1"
+veryl-parser = "0.22.1"
+clap           = {version = "4.6.1", features = ["derive"]}
+num-bigint     = "0.5"
+num-traits     = "0.2.19"
+miette         = {version = "7.6", features = ["fancy-no-backtrace"]}

@@ -1,0 +1,13 @@
+module decoder (
+    sel: input  logic<2>,
+    y  : output logic<4>,
+) {
+    always_comb {
+        case sel {
+            0      : y = 4'b0001;
+            1      : y = 4'b0010;
+            2      : y = 4'b0100;
+            default: y = 'x;
+        }
+    }
+}

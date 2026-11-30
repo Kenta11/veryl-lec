@@ -1,0 +1,1 @@
+register `q` is clocked by posedge clk in ref but negedge clk in impl

@@ -1,0 +1,7 @@
+module pick (
+    a: input  logic<4, 3>,
+    j: input  logic<2>   ,
+    o: output logic      ,
+) {
+    assign o = if j == 3 ? a[0][j] : a[1][0];
+}

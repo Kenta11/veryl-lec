@@ -1,0 +1,11 @@
+module latch (
+    en: input  logic,
+    d : input  logic,
+    q : output logic,
+) {
+    always_comb {
+        if en {
+            q = d;
+        }
+    }
+}

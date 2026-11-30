@@ -1,0 +1,14 @@
+module dff (
+    clk: input  clock,
+    rst: input  reset_async_high,
+    d  : input  logic,
+    q  : output logic,
+) {
+    always_ff {
+        if_reset {
+            q = 0;
+        } else {
+            q = d;
+        }
+    }
+}

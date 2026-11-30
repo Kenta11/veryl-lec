@@ -1,0 +1,6 @@
+module inc (
+    o: output logic<9>,
+) {
+    const P: logic<8> = 8'hff;
+    assign o = P + 8'd1;
+}

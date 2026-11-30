@@ -1,0 +1,5 @@
+module inc (
+    o: output logic<9>,
+) {
+    assign o = 9'h100;
+}

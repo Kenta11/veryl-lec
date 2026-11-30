@@ -1,0 +1,6 @@
+module match_low (
+    a: input  logic<2>,
+    o: output logic   ,
+) {
+    assign o = 1;
+}

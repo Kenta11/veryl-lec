@@ -1,0 +1,9 @@
+module full_adder (
+    a   : input  logic,
+    b   : input  logic,
+    cin : input  logic,
+    s   : output logic,
+    cout: output logic,
+) {
+    assign {cout, s} = a + b + cin;
+}

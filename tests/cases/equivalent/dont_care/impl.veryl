@@ -1,0 +1,6 @@
+module decoder (
+    sel: input  logic<2>,
+    y  : output logic<4>,
+) {
+    assign y = 4'b0001 << sel;
+}

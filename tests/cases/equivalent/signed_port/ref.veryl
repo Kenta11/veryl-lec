@@ -1,0 +1,16 @@
+module as_signed (
+    a: input  logic<4>       ,
+    y: output signed logic<4>,
+) {
+    assign y = a;
+}
+
+module widen (
+    a: input  logic<4>,
+    o: output logic<8>,
+) {
+    inst u: as_signed (
+        a   ,
+        y: o,
+    );
+}
