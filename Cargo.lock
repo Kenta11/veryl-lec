@@ -1767,15 +1767,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
-name = "similar"
-version = "3.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f8bec09ae8fae0f4f265a4559a9334be3929d8504e9b536df0a41302bd1733"
-dependencies = [
- "bstr",
-]
-
-[[package]]
 name = "smallvec"
 version = "1.16.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2138,9 +2129,9 @@ checksum = "4505774fc84de82eb04caa74d859342b0daa376f4c6df45149593245dd62c004"
 
 [[package]]
 name = "veryl-analyzer"
-version = "0.22.1"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72226c51603b1803f6ce7c1f155c1eeca20e3d1fb9b15be7a65f72f325e6d039"
+checksum = "d92979c0120897115662885a84902d243037073a5f82fbb1852cede85fe423a8"
 dependencies = [
  "bimap",
  "daggy",
@@ -2155,7 +2146,6 @@ dependencies = [
  "postcard",
  "serde",
  "serde_json",
- "similar",
  "smallvec",
  "strnum_bitwidth",
  "strum",
@@ -2163,9 +2153,9 @@ dependencies = [
  "thiserror",
  "toml",
  "vcd",
- "veryl-component-sys",
- "veryl-metadata",
- "veryl-parser",
+ "veryl-component-sys 0.2.0",
+ "veryl-metadata 0.23.0",
+ "veryl-parser 0.23.0",
 ]
 
 [[package]]
@@ -2173,6 +2163,12 @@ name = "veryl-component-sys"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "51fd96eba08b4bad6f83eca30c213e6fc29f83d02be4d67d8604fd95be757ff8"
+
+[[package]]
+name = "veryl-component-sys"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85f0e6dcd7876dd42e335f50d20ff2c783205708a5eb66a88116d5b7d1ab77f2"
 
 [[package]]
 name = "veryl-lec"
@@ -2183,8 +2179,8 @@ dependencies = [
  "num-bigint",
  "num-traits",
  "veryl-analyzer",
- "veryl-metadata",
- "veryl-parser",
+ "veryl-metadata 0.22.1",
+ "veryl-parser 0.22.1",
 ]
 
 [[package]]
@@ -2207,10 +2203,37 @@ dependencies = [
  "toml",
  "url",
  "uuid",
- "veryl-component-sys",
- "veryl-parser",
- "veryl-path",
- "veryl-std",
+ "veryl-component-sys 0.1.2",
+ "veryl-parser 0.22.1",
+ "veryl-path 0.22.1",
+ "veryl-std 0.22.1",
+ "walkdir",
+ "which",
+]
+
+[[package]]
+name = "veryl-metadata"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec427d15d8c0249e660f52cf1405f1975e33f54d811f27d0ab7cbbccda4116d2"
+dependencies = [
+ "log",
+ "miette",
+ "once_cell",
+ "pathdiff",
+ "regex",
+ "semver",
+ "serde",
+ "serde_json",
+ "serde_regex",
+ "spdx",
+ "thiserror",
+ "toml",
+ "url",
+ "uuid",
+ "veryl-component-sys 0.2.0",
+ "veryl-path 0.23.0",
+ "veryl-std 0.23.0",
  "walkdir",
  "which",
 ]
@@ -2220,6 +2243,25 @@ name = "veryl-parser"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "325e606cd825742abb936bbd2768f7482994b16c74ad2ee83a92c7945c970ed2"
+dependencies = [
+ "anyhow",
+ "bimap",
+ "miette",
+ "once_cell",
+ "parol",
+ "parol_runtime",
+ "paste",
+ "regex",
+ "scnr2",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "veryl-parser"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91ffc5ce349fa3f3ee301996ca3ccf9a21b28aba1c996083c358857c8647171d"
 dependencies = [
  "anyhow",
  "bimap",
@@ -2250,6 +2292,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "veryl-path"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c378fcda45f414e07074e8c7e53e2c44836f31de3bf5719173b28ecfffc0fa18"
+dependencies = [
+ "directories",
+ "fs4",
+ "log",
+ "miette",
+ "tempfile",
+ "thiserror",
+ "walkdir",
+]
+
+[[package]]
 name = "veryl-std"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2259,7 +2316,20 @@ dependencies = [
  "miette",
  "rust-embed",
  "thiserror",
- "veryl-path",
+ "veryl-path 0.22.1",
+]
+
+[[package]]
+name = "veryl-std"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5829b4f98fea7dedb773a0a59c09e9d9b0f066547a1db75f267449f2df67914a"
+dependencies = [
+ "merkle_hash",
+ "miette",
+ "rust-embed",
+ "thiserror",
+ "veryl-path 0.23.0",
 ]
 
 [[package]]
