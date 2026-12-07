@@ -2165,7 +2165,7 @@ dependencies = [
  "vcd",
  "veryl-component-sys",
  "veryl-metadata",
- "veryl-parser",
+ "veryl-parser 0.22.1",
 ]
 
 [[package]]
@@ -2184,7 +2184,7 @@ dependencies = [
  "num-traits",
  "veryl-analyzer",
  "veryl-metadata",
- "veryl-parser",
+ "veryl-parser 0.23.0",
 ]
 
 [[package]]
@@ -2208,7 +2208,7 @@ dependencies = [
  "url",
  "uuid",
  "veryl-component-sys",
- "veryl-parser",
+ "veryl-parser 0.22.1",
  "veryl-path",
  "veryl-std",
  "walkdir",
@@ -2220,6 +2220,25 @@ name = "veryl-parser"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "325e606cd825742abb936bbd2768f7482994b16c74ad2ee83a92c7945c970ed2"
+dependencies = [
+ "anyhow",
+ "bimap",
+ "miette",
+ "once_cell",
+ "parol",
+ "parol_runtime",
+ "paste",
+ "regex",
+ "scnr2",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "veryl-parser"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91ffc5ce349fa3f3ee301996ca3ccf9a21b28aba1c996083c358857c8647171d"
 dependencies = [
  "anyhow",
  "bimap",
