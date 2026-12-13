@@ -5,6 +5,8 @@ updates:
     schedule:
       interval: weekly
     groups:
+      veryl:
+        patterns: ["veryl-*"]
       minor-patch:
         update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
