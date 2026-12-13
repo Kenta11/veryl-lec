@@ -2166,7 +2166,7 @@ checksum = "85f0e6dcd7876dd42e335f50d20ff2c783205708a5eb66a88116d5b7d1ab77f2"
 
 [[package]]
 name = "veryl-lec"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "miette",
