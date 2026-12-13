@@ -5,6 +5,10 @@ fn case(path: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("tests/cases/{path}"))
 }
 
+fn copy_contents(from: impl AsRef<std::path::Path>, to: impl AsRef<std::path::Path>) {
+    std::fs::write(to, std::fs::read(from).unwrap()).unwrap();
+}
+
 fn run_args(args: &[&std::ffi::OsStr]) -> (i32, String) {
     let out = Command::new(env!("CARGO_BIN_EXE_veryl-lec"))
         .args(args)
@@ -33,10 +37,10 @@ fn git_repo(test: &str, committed: &str, working: &str) -> PathBuf {
     };
     let file = root.join("src/dut.veryl");
     git(&["init", "-q"]);
-    std::fs::copy(case(committed), &file).unwrap();
+    copy_contents(case(committed), &file);
     git(&["add", "."]);
     git(&["commit", "-q", "-m", "init"]);
-    std::fs::copy(case(working), &file).unwrap();
+    copy_contents(case(working), &file);
     file
 }
 
@@ -84,7 +88,7 @@ fn git_untracked_file() {
         "equivalent/mux/ref.veryl",
     );
     let new = file.with_file_name("new.veryl");
-    std::fs::copy(case("equivalent/mux/impl.veryl"), &new).unwrap();
+    copy_contents(case("equivalent/mux/impl.veryl"), &new);
     let (code, text) = run_args(&[new.as_os_str()]);
     assert_eq!(code, 2, "{text}");
     assert!(text.contains("at HEAD"), "{text}");
@@ -235,13 +239,13 @@ fn git_mode_finds_every_changed_file() {
         ("src/broken.veryl", "equivalent/counter"),
     ];
     for (file, dir) in files {
-        std::fs::copy(case(&format!("{dir}/ref.veryl")), root.join(file)).unwrap();
+        copy_contents(case(&format!("{dir}/ref.veryl")), root.join(file));
     }
     git(&["init", "-q"]);
     git(&["add", "."]);
     git(&["commit", "-q", "-m", "init"]);
     for (file, dir) in &files[..2] {
-        std::fs::copy(case(&format!("{dir}/impl.veryl")), root.join(file)).unwrap();
+        copy_contents(case(&format!("{dir}/impl.veryl")), root.join(file));
     }
     std::fs::write(root.join("src/broken.veryl"), "module broken {").unwrap();
 
